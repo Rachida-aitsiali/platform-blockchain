@@ -11,8 +11,8 @@ export default function Navbar() {
 
   return (
     <nav style={{
-      background: '#fff',
-      borderBottom: '1px solid #E0E0E0',
+      background: "rgba(255, 255, 255, 0.8)",
+      borderBottom: 'blur(10px)',
       position: 'sticky', top: 0, zIndex: 1000,
       padding: '0 2rem',
     }}>
@@ -34,15 +34,8 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Center Links */}
+        {/* Center Links - "Trouver des missions" supprimé ici */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
-          <Link to="/projects" style={{
-            color: isActive('/projects') ? '#14A800' : '#5E6D55',
-            textDecoration: 'none', fontSize: '0.95rem', fontWeight: '500',
-            borderBottom: isActive('/projects') ? '2px solid #14A800' : '2px solid transparent',
-            paddingBottom: '4px', transition: 'all 0.2s',
-          }}>Trouver des missions</Link>
-
           {user && (
             <Link to="/dashboard" style={{
               color: isActive('/dashboard') ? '#14A800' : '#5E6D55',

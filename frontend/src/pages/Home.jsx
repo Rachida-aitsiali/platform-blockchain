@@ -11,26 +11,27 @@ export default function Home() {
     { value: '50+', label: 'Pays couverts' },
   ];
 
+  // Remplacement des Emojis par des icônes professionnelles (liens d'images)
   const categories = [
-    { icon: '💻', label: 'Développement Web', count: '1 200+' },
-    { icon: '🎨', label: 'Design & Créatif', count: '800+' },
-    { icon: '📱', label: 'Mobile', count: '600+' },
-    { icon: '📊', label: 'Marketing', count: '900+' },
-    { icon: '✍️', label: 'Rédaction', count: '700+' },
-    { icon: '⛓️', label: 'Blockchain', count: '400+' },
-    { icon: '🤖', label: 'Intelligence Artificielle', count: '500+' },
-    { icon: '🔒', label: 'Cybersécurité', count: '300+' },
+    { icon: 'https://cdn-icons-png.flaticon.com/512/2010/2010990.png', label: 'Développement Web', count: '1 200+' },
+    { icon: 'https://cdn-icons-png.flaticon.com/512/1055/1055666.png', label: 'Design & Créatif', count: '800+' },
+    { icon: 'https://cdn-icons-png.flaticon.com/512/2586/2586488.png', label: 'Mobile', count: '600+' },
+    { icon: 'https://cdn-icons-png.flaticon.com/512/1998/1998087.png', label: 'Marketing', count: '900+' },
+    { icon: 'https://cdn-icons-png.flaticon.com/512/2593/2593549.png', label: 'Rédaction', count: '700+' },
+    { icon: 'https://cdn-icons-png.flaticon.com/512/2091/2091665.png', label: 'Blockchain', count: '400+' },
+    { icon: 'https://cdn-icons-png.flaticon.com/512/2103/2103633.png', label: 'Intelligence Artificielle', count: '500+' },
+    { icon: 'https://cdn-icons-png.flaticon.com/512/2438/2438078.png', label: 'Cybersécurité', count: '300+' },
   ];
 
   const howItWorks = [
-    { step: '1', icon: '📋', title: 'Postez votre mission', desc: 'Décrivez votre projet et fixez votre budget en quelques minutes.' },
-    { step: '2', icon: '👥', title: 'Recevez des offres', desc: 'Des freelances qualifiés vous envoient leurs candidatures rapidement.' },
-    { step: '3', icon: '🤝', title: 'Choisissez et payez', desc: 'Sélectionnez le meilleur profil et payez via smart contract sécurisé.' },
-    { step: '4', icon: '⭐', title: 'Évaluez le travail', desc: 'Validez la livraison et laissez une note pour la communauté.' },
+    { step: '1', icon: 'https://cdn-icons-png.flaticon.com/512/3503/3503827.png', title: 'Postez votre mission', desc: 'Décrivez votre projet et fixez votre budget en quelques minutes.' },
+    { step: '2', icon: 'https://cdn-icons-png.flaticon.com/512/3126/3126647.png', title: 'Recevez des offres', desc: 'Des freelances qualifiés vous envoient leurs candidatures rapidement.' },
+    { step: '3', icon: 'https://cdn-icons-png.flaticon.com/512/1162/1162901.png', title: 'Choisissez et payez', desc: 'Sélectionnez le meilleur profil et payez via smart contract sécurisé.' },
+    { step: '4', icon: 'https://cdn-icons-png.flaticon.com/512/1444/1444324.png', title: 'Évaluez le travail', desc: 'Validez la livraison et laissez une note pour la communauté.' },
   ];
 
   return (
-    <div style={{ background: '#F7F7F5', fontFamily: "'Inter', sans-serif" }}>
+    <div style={{ background: 'transparent', fontFamily: "'Inter', sans-serif" }}>
 
       {/* Hero */}
       <section style={{
@@ -40,15 +41,6 @@ export default function Home() {
       }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'center' }}>
           <div>
-            <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              background: '#E8F5E9', color: '#14A800',
-              borderRadius: '30px', padding: '6px 16px',
-              fontSize: '0.85rem', fontWeight: '600', marginBottom: '1.5rem',
-            }}>
-              ⛓️ Plateforme Décentralisée
-            </div>
-
             <h1 style={{
               fontFamily: "'Plus Jakarta Sans', sans-serif",
               fontSize: 'clamp(2rem, 4vw, 3.2rem)',
@@ -64,8 +56,7 @@ export default function Home() {
               color: '#5E6D55', fontSize: '1.05rem',
               lineHeight: '1.7', marginBottom: '2rem', maxWidth: '480px',
             }}>
-              La première plateforme freelance décentralisée. Paiements sécurisés par
-              smart contract, sans intermédiaire, sans commission cachée.
+              La première plateforme freelance décentralisée au Maroc. Paiements sécurisés, sans intermédiaire, sans commission cachée.
             </p>
 
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
@@ -82,12 +73,7 @@ export default function Home() {
                 border: '2px solid #14A800',
               }}>Poster une mission</Link>
             </div>
-
-            <div style={{ display: 'flex', gap: '2rem', marginTop: '2rem' }}>
-              {['✅ Gratuit', '🔐 Sécurisé', '⚡ Rapide'].map(item => (
-                <span key={item} style={{ color: '#5E6D55', fontSize: '0.875rem', fontWeight: '500' }}>{item}</span>
-              ))}
-            </div>
+            {/* Badges "Gratuit, Sécurisé, Rapide" supprimés ici */}
           </div>
 
           {/* Right side illustration */}
@@ -111,7 +97,7 @@ export default function Home() {
             <div style={{ background: '#fff', borderRadius: '12px', padding: '1.25rem', boxShadow: '0 2px 8px rgba(0,0,0,0.06)', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                 <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>Créer un site e-commerce</span>
-                <span style={{ color: '#14A800', fontWeight: '700' }}>500 $</span>
+                <span style={{ color: '#14A800', fontWeight: '700' }}>500 Dh</span> {/* Changement $ -> Dh */}
               </div>
               <div style={{ color: '#5E6D55', fontSize: '0.8rem', marginBottom: '0.75rem' }}>3 candidatures reçues</div>
               <div style={{ background: '#E8F5E9', borderRadius: '6px', height: '6px' }}>
@@ -124,12 +110,12 @@ export default function Home() {
               borderRadius: '12px', padding: '1rem',
               display: 'flex', alignItems: 'center', gap: '10px',
             }}>
-              <span style={{ fontSize: '1.5rem' }}>🔐</span>
+              <img src="https://cdn-icons-png.flaticon.com/512/2592/2592201.png" style={{width: '32px', filter: 'brightness(0) invert(1)'}} /> {/* Icône pro au lieu emoji */}
               <div>
                 <div style={{ fontWeight: '700', fontSize: '0.9rem' }}>Paiement sécurisé</div>
                 <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>Smart Contract Ethereum</div>
               </div>
-              <div style={{ marginLeft: 'auto', fontWeight: '800', fontSize: '1.1rem' }}>500 $</div>
+              <div style={{ marginLeft: 'auto', fontWeight: '800', fontSize: '1.1rem' }}>500 Dh</div> {/* Changement $ -> Dh */}
             </div>
           </div>
         </div>
@@ -173,18 +159,8 @@ export default function Home() {
                 borderRadius: '12px', padding: '1.5rem',
                 transition: 'all 0.2s', display: 'block',
               }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = '#14A800';
-                  e.currentTarget.style.boxShadow = '0 4px 15px rgba(20,168,0,0.1)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = '#E0E0E0';
-                  e.currentTarget.style.boxShadow = 'none';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
               >
-                <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>{cat.icon}</div>
+                <img src={cat.icon} style={{ width: '40px', marginBottom: '0.75rem' }} alt={cat.label} /> {/* Image pro au lieu emoji */}
                 <div style={{ color: '#1A1A1A', fontWeight: '600', fontSize: '0.9rem', marginBottom: '4px' }}>{cat.label}</div>
                 <div style={{ color: '#14A800', fontSize: '0.8rem', fontWeight: '500' }}>{cat.count} freelances</div>
               </Link>
@@ -211,8 +187,10 @@ export default function Home() {
                   width: '60px', height: '60px',
                   background: '#E8F5E9', borderRadius: '50%',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  margin: '0 auto 1rem', fontSize: '1.75rem',
-                }}>{item.icon}</div>
+                  margin: '0 auto 1rem',
+                }}>
+                   <img src={item.icon} style={{ width: '30px' }} alt={item.title} /> {/* Image pro au lieu emoji */}
+                </div>
                 <div style={{
                   background: '#14A800', color: 'white',
                   width: '24px', height: '24px', borderRadius: '50%',
@@ -231,35 +209,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section style={{ padding: '5rem 2rem', background: '#F7F7F5' }}>
-        <div style={{
-          maxWidth: '700px', margin: '0 auto', textAlign: 'center',
-          background: '#14A800', borderRadius: '20px', padding: '4rem 2rem',
-        }}>
-          <h2 style={{
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
-            fontSize: '2rem', fontWeight: '800',
-            color: '#fff', marginBottom: '1rem',
-          }}>Prêt à commencer ?</h2>
-          <p style={{ color: 'rgba(255,255,255,0.85)', marginBottom: '2rem', fontSize: '1rem' }}>
-            Rejoignez des milliers de freelances et clients sur FreeLanceChain
-          </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/register" style={{
-              background: '#fff', color: '#14A800',
-              textDecoration: 'none', padding: '14px 32px',
-              borderRadius: '30px', fontSize: '1rem', fontWeight: '700',
-            }}>Créer un compte gratuit</Link>
-            <Link to="/projects" style={{
-              background: 'transparent', color: '#fff',
-              textDecoration: 'none', padding: '14px 32px',
-              borderRadius: '30px', fontSize: '1rem', fontWeight: '600',
-              border: '2px solid rgba(255,255,255,0.6)',
-            }}>Voir les missions</Link>
-          </div>
-        </div>
-      </section>
+      {/* Section CTA "Prêt à commencer ?" (cadre vert) supprimée ici */}
 
       {/* Footer */}
       <footer style={{
@@ -267,7 +217,7 @@ export default function Home() {
         padding: '2rem', textAlign: 'center',
         color: '#9E9E9E', fontSize: '0.875rem',
       }}>
-        © 2026 FreeLanceChain — Plateforme Freelance Décentralisée ⛓️
+        © 2026 FreeLance — Plateforme de services professionnels Maroc
       </footer>
     </div>
   );

@@ -27,7 +27,7 @@ export default function Login() {
 
   return (
     <div style={{
-      minHeight: '100vh', background: '#F7F7F5',
+      minHeight: '100vh', background: 'transparent',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       padding: '2rem', fontFamily: "'Inter', sans-serif",
     }}>
@@ -70,8 +70,8 @@ export default function Login() {
 
           <form onSubmit={handleSubmit}>
             {[
-              { label: 'Email', key: 'email', type: 'email', placeholder: 'votre@email.com' },
-              { label: 'Mot de passe', key: 'motDePasse', type: 'password', placeholder: '••••••••' },
+              { label: 'Email', key: 'email', type: 'email', placeholder: '' },
+              { label: 'Mot de passe', key: 'motDePasse', type: 'password', placeholder: '' },
             ].map(field => (
               <div key={field.key} style={{ marginBottom: '1.25rem' }}>
                 <label style={{
@@ -79,7 +79,8 @@ export default function Login() {
                   fontSize: '0.875rem', fontWeight: '600', marginBottom: '6px',
                 }}>{field.label}</label>
                 <input
-                  type={field.type} placeholder={field.placeholder}
+                  type={field.type} 
+                  placeholder={field.placeholder}
                   value={form[field.key]}
                   onChange={e => setForm({ ...form, [field.key]: e.target.value })}
                   required

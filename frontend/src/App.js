@@ -9,36 +9,43 @@ import ProjectDetail from './pages/ProjectDetail';
 import Dashboard from './pages/Dashboard';
 import CreateProject from './pages/CreateProject';
 
-const ProtectedRoute = ({ children }) => {
-  const { user, loading } = useAuth();
-  if (loading) return (
-    <div style={{
-      background: '#0A0A0F', minHeight: '100vh',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-    }}>
-      <div style={{ textAlign: 'center', color: '#7C3AED' }}>
-        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⛓️</div>
-        <p style={{ color: '#6B7280' }}>Chargement...</p>
-      </div>
-    </div>
-  );
-  return user ? children : <Navigate to="/login" />;
-};
-
 function AppContent() {
   return (
     <Router>
+      {/* --- BLOC VIDEO BACKGROUND --- */}
+      <div style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        zIndex: -1, // Derrière tout le contenu
+        overflow: 'hidden'
+      }}>
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          background: 'rgba(247, 247, 245, 0.4)' // Effet de verre dépoli (blanc translucide)
+        }}></div>
+      </div>
+      {/* ------------------------------ */}
+
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/projects/:id" element={<ProjectDetail />} />
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        <Route path="/create-project" element={<ProtectedRoute><CreateProject /></ProtectedRoute>} />
-        <Route path="*" element={<Navigate to="/" />} />
-      </Routes>
+      <div style={{ position: 'relative', zIndex: 1 }}> {/* Le contenu par-dessus */}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/create-project" element={<CreateProject />} />
+          <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
+      </div>
     </Router>
   );
 }

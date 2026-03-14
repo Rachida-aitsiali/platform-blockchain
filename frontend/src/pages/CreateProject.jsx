@@ -24,7 +24,7 @@ export default function CreateProject() {
 
   return (
     <div style={{
-      background: '#F7F7F5', minHeight: '100vh',
+      background: 'transparent', minHeight: '100vh',
       padding: '2rem', fontFamily: "'Inter', sans-serif",
     }}>
       <div style={{ maxWidth: '680px', margin: '0 auto' }}>
@@ -44,7 +44,7 @@ export default function CreateProject() {
             background: '#FFF3F3', border: '1px solid #FFCDD2',
             borderRadius: '8px', padding: '12px', marginBottom: '1.5rem',
             color: '#C62828', fontSize: '0.875rem',
-          }}>❌ {error}</div>
+          }}>{error}</div>
         )}
 
         <div style={{ background: '#fff', border: '1px solid #E0E0E0', borderRadius: '16px', padding: '2rem' }}>
@@ -55,7 +55,8 @@ export default function CreateProject() {
                 Titre de la mission *
               </label>
               <input
-                type="text" placeholder="ex: Créer un site web e-commerce avec React"
+                type="text" 
+                placeholder=""
                 value={form.titre}
                 onChange={e => setForm({ ...form, titre: e.target.value })}
                 required
@@ -75,7 +76,7 @@ export default function CreateProject() {
                 Description détaillée *
               </label>
               <textarea
-                placeholder="Décrivez votre projet en détail : objectifs, fonctionnalités attendues, délais, technologies souhaitées..."
+                placeholder=""
                 value={form.description}
                 onChange={e => setForm({ ...form, description: e.target.value })}
                 required rows={7}
@@ -94,10 +95,12 @@ export default function CreateProject() {
 
             <div style={{ marginBottom: '2rem' }}>
               <label style={{ display: 'block', color: '#1A1A1A', fontWeight: '600', fontSize: '0.875rem', marginBottom: '8px' }}>
-                Budget ($) *
+                Budget (Dh) *
               </label>
               <input
-                type="number" placeholder="ex: 500" min="1"
+                type="number" 
+                placeholder="" 
+                min="1"
                 value={form.budget}
                 onChange={e => setForm({ ...form, budget: e.target.value })}
                 required
@@ -112,19 +115,7 @@ export default function CreateProject() {
               />
             </div>
 
-            {/* Preview */}
-            {(form.titre || form.budget) && (
-              <div style={{
-                background: '#E8F5E9', border: '1px solid #C8E6C9',
-                borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem',
-              }}>
-                <div style={{ color: '#14A800', fontSize: '0.8rem', fontWeight: '600', marginBottom: '0.5rem' }}>
-                  👁️ Aperçu de votre mission
-                </div>
-                {form.titre && <div style={{ color: '#1A1A1A', fontWeight: '600', marginBottom: '4px' }}>{form.titre}</div>}
-                {form.budget && <div style={{ color: '#14A800', fontWeight: '700' }}>Budget : {form.budget} $</div>}
-              </div>
-            )}
+            {/* Le bloc Preview a été supprimé ici */}
 
             <div style={{ display: 'flex', gap: '0.75rem' }}>
               <button type="button" onClick={() => navigate(-1)} style={{
@@ -142,7 +133,7 @@ export default function CreateProject() {
                 fontWeight: '600', fontSize: '0.95rem',
                 boxShadow: '0 4px 12px rgba(20,168,0,0.3)',
               }}>
-                {loading ? '⏳ Publication...' : '🚀 Publier la mission'}
+                {loading ? 'Publication...' : 'Publier la mission'}
               </button>
             </div>
           </form>

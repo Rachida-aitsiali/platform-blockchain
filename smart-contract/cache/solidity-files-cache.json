@@ -1,0 +1,41 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "C:\\Users\\DELL\\Desktop\\freelance-blockchain-app\\freelance-blockchain-platform\\smart-contract\\contracts\\FreelanceEscrow.sol": {
+      "lastModificationDate": 1773194933867,
+      "contentHash": "d9589e471cca056768be2fea635def60",
+      "sourceName": "contracts/FreelanceEscrow.sol",
+      "solcConfig": {
+        "version": "0.8.28",
+        "settings": {
+          "evmVersion": "paris",
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.19"
+      ],
+      "artifacts": [
+        "FreelanceEscrow"
+      ]
+    }
+  }
+}
