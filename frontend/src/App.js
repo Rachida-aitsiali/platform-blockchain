@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
+import { Web3Provider } from './context/Web3Context';  // ← AJOUTER cette ligne
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Login from './pages/Login';
@@ -12,29 +13,29 @@ import CreateProject from './pages/CreateProject';
 function AppContent() {
   return (
     <Router>
-      {/* --- BLOC VIDEO BACKGROUND --- */}
+      {/* BACKGROUND VIDEO FIXE */}
       <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        zIndex: -1, // Derrière tout le contenu
-        overflow: 'hidden'
+        position: 'fixed', top: 0, left: 0,
+        width: '100%', height: '100%',
+        zIndex: -1, overflow: 'hidden',
       }}>
+        <video autoPlay muted loop playsInline style={{
+          width: '100%', height: '100%',
+          objectFit: 'cover',
+          filter: 'blur(3px) brightness(0.5)',
+          transform: 'scale(1.05)',
+        }}>
+          <source src="/video.mp4" type="video/mp4" />
+        </video>
         <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          background: 'rgba(247, 247, 245, 0.4)' // Effet de verre dépoli (blanc translucide)
-        }}></div>
+          position: 'absolute', inset: 0,
+          background: 'rgba(245, 247, 243, 0.78)',
+        }} />
       </div>
-      {/* ------------------------------ */}
 
       <Navbar />
-      <div style={{ position: 'relative', zIndex: 1 }}> {/* Le contenu par-dessus */}
+
+      <div style={{ position: 'relative', zIndex: 1, paddingTop: '72px' }}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
@@ -53,7 +54,9 @@ function AppContent() {
 export default function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <Web3Provider>       {/* ← AJOUTER */}
+        <AppContent />
+      </Web3Provider>      {/* ← AJOUTER */}
     </AuthProvider>
   );
 }

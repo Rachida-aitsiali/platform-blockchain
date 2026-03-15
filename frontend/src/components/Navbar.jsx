@@ -1,19 +1,30 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useWeb3 } from '../context/Web3Context';  // ← AJOUTER
 
 export default function Navbar() {
   const { user, logoutUser } = useAuth();
+  const { compte, connecter, chargement } = useWeb3();  // ← AJOUTER
   const navigate = useNavigate();
   const location = useLocation();
 
   const handleLogout = () => { logoutUser(); navigate('/'); };
   const isActive = (path) => location.pathname === path;
 
+  // Raccourcit l'adresse MetaMask : 0xf39F...2266
+  const adresseCourte = compte
+    ? `${compte.slice(0, 6)}...${compte.slice(-4)}`
+    : null;
+
   return (
     <nav style={{
-      background: "rgba(255, 255, 255, 0.8)",
-      borderBottom: 'blur(10px)',
-      position: 'sticky', top: 0, zIndex: 1000,
+      background: "rgba(255,255,255,0.18)",
+      backdropFilter: "blur(20px)",
+      WebkitBackdropFilter: "blur(20px)",
+      borderBottom: "1px solid rgba(255,255,255,0.25)",
+      position: 'fixed',
+      top: 0, left: 0, right: 0,
+      zIndex: 1000,
       padding: '0 2rem',
     }}>
       <div style={{
@@ -21,8 +32,8 @@ export default function Navbar() {
         display: 'flex', alignItems: 'center',
         justifyContent: 'space-between', height: '72px',
       }}>
-        {/* Logo */}
-        <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        {/* Logo — inchangé */}
+        <Link to="/" style={{ textDecoration: 'none' }}>
           <div style={{
             background: '#14A800', color: 'white',
             fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -34,34 +45,69 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Center Links - "Trouver des missions" supprimé ici */}
+        {/* Center Links — inchangé */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
           {user && (
             <Link to="/dashboard" style={{
-              color: isActive('/dashboard') ? '#14A800' : '#5E6D55',
-              textDecoration: 'none', fontSize: '0.95rem', fontWeight: '500',
+              color: isActive('/dashboard') ? '#14A800' : '#1A1A1A',
+              textDecoration: 'none', fontSize: '0.95rem', fontWeight: '600',
               borderBottom: isActive('/dashboard') ? '2px solid #14A800' : '2px solid transparent',
               paddingBottom: '4px',
             }}>Mon espace</Link>
           )}
-
           {user?.role === 'client' && (
             <Link to="/create-project" style={{
-              color: isActive('/create-project') ? '#14A800' : '#5E6D55',
-              textDecoration: 'none', fontSize: '0.95rem', fontWeight: '500',
+              color: isActive('/create-project') ? '#14A800' : '#1A1A1A',
+              textDecoration: 'none', fontSize: '0.95rem', fontWeight: '600',
               borderBottom: isActive('/create-project') ? '2px solid #14A800' : '2px solid transparent',
               paddingBottom: '4px',
             }}>Poster une mission</Link>
           )}
         </div>
 
-        {/* Auth */}
+        {/* Auth + MetaMask */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+
+          {/* ── BOUTON METAMASK (nouveau) ── */}
+          {compte ? (
+            // Wallet connecté → affiche l'adresse en vert
+            <div style={{
+              display: 'flex', alignItems: 'center', gap: '6px',
+              background: 'rgba(20,168,0,0.12)',
+              border: '1px solid rgba(20,168,0,0.3)',
+              borderRadius: '50px', padding: '6px 14px',
+              fontSize: '0.82rem', fontWeight: '600', color: '#14A800',
+            }}>
+              <span style={{ fontSize: '10px' }}>●</span>
+              {adresseCourte}
+            </div>
+          ) : (
+            // Pas connecté → bouton MetaMask
+            <button
+              onClick={connecter}
+              disabled={chargement}
+              style={{
+                background: 'rgba(255,255,255,0.25)',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255,150,0,0.4)',
+                color: '#b36000', padding: '8px 16px',
+                borderRadius: '30px', cursor: 'pointer',
+                fontSize: '0.85rem', fontWeight: '700',
+                display: 'flex', alignItems: 'center', gap: '6px',
+              }}
+            >
+              🦊 {chargement ? "Connexion..." : "Connecter Wallet"}
+            </button>
+          )}
+
+          {/* ── AUTH (inchangé) ── */}
           {user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <div style={{
                 display: 'flex', alignItems: 'center', gap: '8px',
-                background: '#F7F7F5', border: '1px solid #E0E0E0',
+                background: 'rgba(255,255,255,0.25)',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255,255,255,0.4)',
                 borderRadius: '50px', padding: '6px 14px',
               }}>
                 <div style={{
@@ -72,18 +118,22 @@ export default function Navbar() {
                 }}>
                   {user.nom?.charAt(0).toUpperCase()}
                 </div>
-                <span style={{ color: '#1A1A1A', fontSize: '0.9rem', fontWeight: '500' }}>{user.nom}</span>
+                <span style={{ color: '#1A1A1A', fontSize: '0.9rem', fontWeight: '600' }}>
+                  {user.nom}
+                </span>
                 <span style={{
-                  background: user.role === 'client' ? '#E8F5E9' : '#E3F2FD',
+                  background: user.role === 'client' ? 'rgba(20,168,0,0.15)' : 'rgba(21,101,192,0.12)',
                   color: user.role === 'client' ? '#14A800' : '#1565C0',
                   fontSize: '0.72rem', padding: '2px 8px',
                   borderRadius: '20px', fontWeight: '600',
                 }}>{user.role}</span>
               </div>
               <button onClick={handleLogout} style={{
-                background: 'transparent', border: '1px solid #E0E0E0',
-                color: '#5E6D55', padding: '8px 16px', borderRadius: '8px',
-                cursor: 'pointer', fontSize: '0.875rem', fontWeight: '500',
+                background: 'rgba(255,255,255,0.25)',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255,255,255,0.4)',
+                color: '#1A1A1A', padding: '8px 16px', borderRadius: '8px',
+                cursor: 'pointer', fontSize: '0.875rem', fontWeight: '600',
               }}>Déconnexion</button>
             </div>
           ) : (
@@ -91,17 +141,20 @@ export default function Navbar() {
               <Link to="/login" style={{
                 color: '#14A800', textDecoration: 'none',
                 padding: '8px 20px', borderRadius: '30px',
-                fontSize: '0.9rem', fontWeight: '600',
-                border: '1px solid #14A800', transition: 'all 0.2s',
+                fontSize: '0.9rem', fontWeight: '700',
+                border: '2px solid #14A800',
+                background: 'rgba(255,255,255,0.25)',
+                backdropFilter: 'blur(8px)',
               }}>Connexion</Link>
               <Link to="/register" style={{
                 background: '#14A800', color: 'white',
                 textDecoration: 'none', padding: '8px 20px',
-                borderRadius: '30px', fontSize: '0.9rem', fontWeight: '600',
+                borderRadius: '30px', fontSize: '0.9rem', fontWeight: '700',
                 boxShadow: '0 2px 8px rgba(20,168,0,0.3)',
               }}>Inscription</Link>
             </div>
           )}
+
         </div>
       </div>
     </nav>
